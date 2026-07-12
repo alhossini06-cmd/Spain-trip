@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة إسبانيا – أغسطس 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .trip-title { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 4px; color: #1a1a18; }
+  .trip-sub { font-size: 13px; color: #6b6b66; text-align: center; margin-bottom: 1.5rem; }
+  .dest-section { margin-bottom: 1.25rem; border-radius: 14px; overflow: hidden; border: 1px solid #dddbd3; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .dest-header { padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+  .dest-header.mallorca { background: linear-gradient(135deg, #1D9E75, #0F6E56); }
+  .dest-header.ibiza { background: linear-gradient(135deg, #534AB7, #3C3489); }
+  .dest-header.barcelona { background: linear-gradient(135deg, #185FA5, #0C447C); }
+  .dest-icon { font-size: 24px; }
+  .dest-name { font-size: 17px; font-weight: 600; color: #fff; }
+  .dest-dates { font-size: 12px; color: rgba(255,255,255,0.82); margin-top: 2px; }
+  .day-row { border-top: 1px solid #e8e6df; background: #fff; transition: all 0.2s; }
+  .day-row.completed { opacity: 0.55; background-color: #ededed; }
+  .day-toggle { width: 100%; padding: 12px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; text-align: right; font-family: inherit; }
+  .day-toggle:hover { background: #f9f8f5; }
+  .day-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .day-badge.mallorca { background: #E1F5EE; color: #0F6E56; }
+  .day-badge.ibiza { background: #EEEDFE; color: #3C3489; }
+  .day-badge.barcelona { background: #E6F1FB; color: #0C447C; }
+  .day-title { font-size: 13px; font-weight: 500; color: #1a1a18; flex: 1; text-align: right; }
+  .day-row.completed .day-title { text-decoration: line-through; color: #888; }
+  .day-arrow { font-size: 14px; color: #aaa; transition: transform 0.2s; flex-shrink: 0; display: inline-block; }
+  .day-arrow.open { transform: rotate(90deg); }
+  .day-content { display: none; padding: 14px 18px 16px; background: #fafaf8; border-top: 1px solid #e8e6df; }
+  .day-content.open { display: block; }
+  .event-list { display: flex; flex-direction: column; gap: 10px; }
+  .event { display: flex; gap: 10px; align-items: flex-start; padding: 6px; border-radius: 8px; transition: all 0.2s; cursor: pointer; }
+  .event.completed { opacity: 0.55; background-color: #ededed; }
+  .event-time { font-size: 11px; color: #999; min-width: 56px; padding-top: 3px; text-align: right; flex-shrink: 0; }
+  .event-body { flex: 1; }
+  .event-name { font-size: 13px; color: #1a1a18; font-weight: 500; }
+  .event.completed .event-name { text-decoration: line-through; color: #888; }
+  .event-name a { color: #185FA5; text-decoration: none; border-bottom: 1px dotted #185FA5; }
+  .event-name a:hover { color: #0C447C; }
+  .event-desc { font-size: 12px; color: #6b6b66; margin-top: 3px; line-height: 1.5; }
+  .event-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .dot-green { background: #1D9E75; }
+  .dot-purple { background: #534AB7; }
+  .dot-blue { background: #185FA5; }
+  .dot-amber { background: #BA7517; }
+  .dot-gray { background: #888780; }
+  .special-tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 10px; margin-right: 4px; vertical-align: middle; font-weight: 500; }
+  .tag-vip { background: #FAEEDA; color: #633806; }
+  .tag-fly { background: #E6F1FB; color: #0C447C; }
+  .tag-star { background: #FBEAF0; color: #72243E; }
+  .legend { display: flex; gap: 16px; justify-content: center; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #6b6b66; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .option-label { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; padding: 2px 10px; border-radius: 8px 8px 0 0; margin-right: 6px; }
+  .option-label.day-opt { background: #EF9F27; }
+  .option-label.night-opt { background: #534AB7; }
+  .option-card { border: 1.5px dashed #ddd; border-radius: 10px; padding: 10px 12px; margin-top: 4px; background: #fcfcfa; }
+  .option-card-title { font-size: 13px; font-weight: 600; color: #1a1a18; }
+  .option-card-price { font-size: 12px; color: #0F6E56; font-weight: 700; margin-top: 4px; }
+  .option-or { text-align: center; font-size: 11px; color: #aaa; margin: 4px 0; font-weight: 600; }
+  .cost-section-title { font-size: 19px; font-weight: 600; text-align: center; margin: 2.2rem 0 4px; color: #1a1a18; }
+  .cost-section-sub { font-size: 12.5px; color: #6b6b66; text-align: center; margin-bottom: 1.1rem; line-height: 1.6; }
+  .cost-card { margin-bottom: 1rem; border-radius: 14px; overflow: hidden; border: 1px solid #dddbd3; box-shadow: 0 2px 8px rgba(0,0,0,0.06); background: #fff; }
+  .cost-card-header { padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+  .cost-card-header.mallorca { background: linear-gradient(135deg, #1D9E75, #0F6E56); }
+  .cost-card-header.ibiza { background: linear-gradient(135deg, #534AB7, #3C3489); }
+  .cost-card-header.barcelona { background: linear-gradient(135deg, #185FA5, #0C447C); }
+  .cost-card-header.general { background: linear-gradient(135deg, #3a3a36, #1a1a18); }
+  .cost-card-icon { font-size: 20px; }
+  .cost-card-title { font-size: 15px; font-weight: 600; color: #fff; flex: 1; }
+  .cost-card-range { font-size: 11.5px; color: rgba(255,255,255,0.85); white-space: nowrap; }
+  .cost-table { width: 100%; border-collapse: collapse; }
+  .cost-table tr { border-top: 1px solid #efeee8; }
+  .cost-table tr:first-child { border-top: none; }
+  .cost-table td { padding: 10px 16px; font-size: 12.5px; vertical-align: top; }
+  .cost-item-name { color: #1a1a18; font-weight: 500; }
+  .cost-item-note { color: #999; font-size: 11px; margin-top: 2px; line-height: 1.5; }
+  .cost-amount { text-align: left; white-space: nowrap; font-weight: 600; color: #1a1a18; direction: ltr; }
+  .cost-amount-pp { font-size: 10.5px; color: #BA7517; font-weight: 500; display: block; margin-top: 2px; }
+  .cost-subtotal-row td { background: #fafaf8; font-weight: 600; padding: 9px 16px; font-size: 12px; color: #444; }
+  .cost-grand-total { margin-top: 0.4rem; border-radius: 14px; padding: 18px; background: linear-gradient(135deg, #0B4332, #00B86D); color: #fff; }
+  .cost-grand-title { font-size: 13px; opacity: 0.85; margin-bottom: 4px; }
+  .cost-grand-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  .cost-grand-amount { font-size: 22px; font-weight: 700; direction: ltr; }
+  .cost-grand-pp { font-size: 13px; opacity: 0.92; direction: ltr; }
+  .cost-grand-pp b { font-size: 18px; }
+  .cost-disclaimer { font-size: 11px; color: #8a8a84; text-align: center; margin-top: 0.9rem; line-height: 1.8; padding: 0 6px; }
+  .tab-bar { display: flex; gap: 8px; margin-bottom: 1.1rem; }
+  .tab-btn { flex: 1; text-align: center; padding: 10px 8px; border-radius: 10px; border: 1px solid #dddbd3; background: #fff; color: #6b6b66; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: #1a1a18; color: #fff; border-color: #1a1a18; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .flight-card { margin-bottom: 1rem; border-radius: 14px; overflow: hidden; border: 1px solid #dddbd3; box-shadow: 0 2px 8px rgba(0,0,0,0.06); background: #fff; transition: all 0.2s; }
+  .flight-card.completed { opacity: 0.55; background-color: #ededed; }
+  .flight-card-header { padding: 12px 18px; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #3a3a36, #1a1a18); }
+  .flight-route { font-size: 14px; font-weight: 600; color: #fff; flex: 1; }
+  .flight-card.completed .flight-route { text-decoration: line-through; color: #ccc; }
+  .flight-date { font-size: 11.5px; color: rgba(255,255,255,0.85); }
+  .flight-body { padding: 14px 18px; }
+  .flight-timeline { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .flight-point { text-align: center; flex-shrink: 0; }
+  .flight-point .time { font-size: 17px; font-weight: 700; color: #1a1a18; }
+  .flight-point .place { font-size: 11px; color: #888; margin-top: 1px; }
+  .flight-line { flex: 1; height: 1px; background: #ddd; position: relative; }
+  .flight-line::after { content: '✈️'; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 13px; background: #fff; padding: 0 4px; }
+  .flight-meta { font-size: 11.5px; color: #6b6b66; text-align: center; margin-top: -4px; margin-bottom: 10px; }
+  .flight-steps { border-top: 1px dashed #e3e1da; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .flight-step { display: flex; gap: 8px; font-size: 12px; align-items: baseline; }
+  .flight-step-time { min-width: 60px; font-weight: 600; color: #185FA5; flex-shrink: 0; }
+  .flight-step-label { color: #444; }
+  .freeday-card { background: linear-gradient(135deg, #FFF8EE, #FFF1DC); border: 1px dashed #EF9F27; border-radius: 12px; padding: 14px 16px; margin-top: 4px; }
+  .freeday-title { font-size: 13px; font-weight: 700; color: #8a5a0a; margin-bottom: 6px; }
+  .freeday-text { font-size: 12.5px; color: #6b5230; line-height: 1.7; }
+  #countdown-bar { background: linear-gradient(135deg, #FF6B6B, #FFE66D); padding: 12px 16px; text-align: center; font-size: 14px; font-weight: 600; margin-bottom: 1.2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(255, 107, 107, 0.2); }
+  #countdown strong { font-size: 16px; color: #8B1538; }
+  #budget-toggle-btn { position: fixed; bottom: 20px; left: 16px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #0F6E56, #1D9E75); color: #fff; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(31, 158, 117, 0.4); z-index: 99; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  #budget-toggle-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(31, 158, 117, 0.5); }
+  #budget-panel { position: fixed; bottom: 90px; left: 16px; right: 16px; max-width: 350px; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); z-index: 98; max-height: 65vh; overflow-y: auto; transform: translateY(20px); opacity: 0; pointer-events: none; transition: all 0.3s; }
+  #budget-panel.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+  .budget-header { font-size: 16px; font-weight: 700; color: #1a1a18; margin-bottom: 12px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+  .budget-section { margin-bottom: 14px; }
+  .budget-section-title { font-size: 12px; font-weight: 700; color: #0F6E56; margin-bottom: 8px; text-transform: uppercase; }
+  .budget-item { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; background: #f9f9f9; border-radius: 6px; }
+  .budget-label { font-size: 12px; color: #444; flex: 1; }
+  .budget-input-wrapper { display: flex; gap: 4px; align-items: center; }
+  .budget-input { width: 70px; padding: 6px; border: 1px solid #ddd; border-radius: 6px; font-size: 11px; text-align: center; background: #fff; }
+  .budget-currency { font-size: 10px; color: #999; font-weight: 600; }
+  .budget-divider { height: 1px; background: #eee; margin: 12px 0; }
+  .budget-total-display { background: linear-gradient(135deg, #0F6E56, #1D9E75); color: #fff; padding: 12px; border-radius: 10px; text-align: center; }
+  .budget-total-display p { margin: 4px 0; font-size: 11px; opacity: 0.9; }
+  #budget-total-eur { font-size: 20px; font-weight: 700; }
+  #budget-total-sar { font-size: 12px; margin-top: 6px; opacity: 0.95; }
+  .budget-add-item { margin-top: 12px; padding: 10px; background: #FFF8E1; border: 1px dashed #FFA500; border-radius: 8px; }
+  .budget-add-title { font-size: 12px; font-weight: 700; color: #B8860B; margin-bottom: 8px; }
+  .budget-add-inputs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .budget-add-inputs input { flex: 1; padding: 6px; border: 1px solid #FFD700; border-radius: 6px; font-size: 11px; }
+  .budget-add-inputs input:first-child { flex: 2; }
+  .budget-add-btn { width: 100%; padding: 8px; background: linear-gradient(135deg, #FFA500, #FFD700); color: #8B4513; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .budget-add-btn:hover { background: linear-gradient(135deg, #FF8C00, #FFC700); }
+  .budget-items-list { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #FFD700; }
+  .budget-custom-item { display: flex; justify-content: space-between; align-items: center; padding: 6px; background: #FFFACD; border-radius: 4px; margin-bottom: 6px; font-size: 11px; }
+  .budget-custom-item span:first-child { flex: 1; }
+  .budget-custom-item button { background: #FF6B6B; color: #fff; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 10px; }
+  .budget-custom-item button:hover { background: #FF5252; }
+  @media (max-width: 480px) {
+    #budget-panel { left: 8px; right: 8px; max-width: none; }
+    #budget-toggle-btn { bottom: 16px; left: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div id="countdown-bar">
+    <div id="countdown">⏳ جاري حساب الوقت...</div>
+  </div>
+
+  <div class="trip-title">🇪🇸 رحلة إسبانيا – صيف 2026</div>
+  <div class="trip-sub">مايوركا · إيبيزا · برشلونة  |  4 – 15 أغسطس</div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('itinerary', this)">📅 البرنامج اليومي</button>
+    <button class="tab-btn" onclick="showTab('flights', this)">✈️ الطيران والمهام</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-itinerary">
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> مايوركا</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div> إيبيزا</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div> برشلونة</div>
+    </div>
+
+    <!-- MALLORCA -->
+    <div class="dest-section">
+      <div class="dest-header mallorca">
+        <span class="dest-icon">🏝️</span>
+        <div><div class="dest-name">مايوركا</div><div class="dest-dates">الثلاثاء 4 – السبت 8 أغسطس (5 ليالٍ)</div></div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الثلاثاء 4 أغسطس · الوصول و Rooftop Bar</span>
+          <span class="day-badge mallorca">يوم 1</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-green"></div>
+              <div class="event-time">5:00 م</div>
+              <div class="event-body">
+                <div class="event-name">🛬 الوصول – Aubamar Palma Resort</div>
+                <div class="event-desc">استلام السيارات والتشيك إن في الفندق</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">المساء</div>
+              <div class="event-body">
+                <div class="event-name">🍹 Rooftop Sky Saratoga</div>
+                <div class="event-desc">بار مرتفع مطل على المارينا والمدينة – مشروبات وأجواء شبابية</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-gray"></div>
+              <div class="event-time">العشاء</div>
+              <div class="event-body">
+                <div class="event-name">🍽️ Vandal Palma أو El Olivo – Belmond</div>
+                <div class="event-desc">عشاء بأجواء شبابية راقية في قلب بالما</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الأربعاء 5 أغسطس · بادل صباحي + Nikki Beach VIP</span>
+          <span class="day-badge mallorca">يوم 2</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-green"></div>
+              <div class="event-time">9:00 ص</div>
+              <div class="event-body">
+                <div class="event-name">🎾 بادل صباحي – بالما دي مايوركا <span class="special-tag tag-vip">اختياري</span></div>
+                <div class="event-desc">ملاعب كثيرة حول الفندق – احجز عبر Playtomic · أفضل وقت قبل حر الظهيرة</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">10:30 ص</div>
+              <div class="event-body">
+                <div class="event-name">☕ Ca'n Joan de s'Aigo – فطور تاريخي</div>
+                <div class="event-desc">أقدم مقهى في مايوركا منذ 1700 – Ensaimada مع شوكولا ساخنة</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">1:00 ظ</div>
+              <div class="event-body">
+                <div class="event-name">🎉 Nikki Beach Mallorca <span class="special-tag tag-vip">VIP</span></div>
+                <div class="event-desc">يوم كامل في الـ Beach Club الأقوى – رقص حول المسبح مع أفضل الـ DJs</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">المساء</div>
+              <div class="event-body">
+                <div class="event-name">🍻 بارات حي Santa Catalina</div>
+                <div class="event-desc">حي لا تنام الليل – مطاعم وبارات وطاقة شبابية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الخميس 6 أغسطس · Sa Calobra + Jumeirah Sunset</span>
+          <span class="day-badge mallorca">يوم 3</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-green"></div>
+              <div class="event-time">النهار</div>
+              <div class="event-body">
+                <div class="event-name">🏔️ شاطئ Sa Calobra</div>
+                <div class="event-desc">مياه فيروزية شفافة، صخور دراماتيكية، من أجمل شواطئ البحر المتوسط</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">5:00 م</div>
+              <div class="event-body">
+                <div class="event-name">🌇 Sunset Lounge – Jumeirah Port Sóller</div>
+                <div class="event-desc">كوكتيلات وقت الغروب بإطلالة بانورامية لا تُنسى</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الجمعة 7 أغسطس · جولة القارب الساحلي + غوص سطحي 🚤</span>
+          <span class="day-badge mallorca">يوم 4</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">9:30 ص</div>
+              <div class="event-body">
+                <div class="event-name">☕ Arabay Coffee – قهوة الصباح</div>
+                <div class="event-desc">قهوة سريعة قبل الانطلاق للميناء</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-green"></div>
+              <div class="event-time">10:00 ص</div>
+              <div class="event-body">
+                <div class="event-name">🚤 جولة القارب الساحلي – أندراتش جنوب مايوركا <span class="special-tag tag-star">لا تُفوّت</span></div>
+                <div class="event-desc">جولة بحرية في الساحل الجنوبي الأجمل · خلجان خفية + غوص سطحي · 380€ للمجموعة</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">بعد الجولة</div>
+              <div class="event-body">
+                <div class="event-name">🍽️ غداء في ميناء Puerto de Andratx</div>
+                <div class="event-desc">ميناء أنيق مطل على البحر · مطاعم مأكولات بحرية رائعة</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">5:00 م</div>
+              <div class="event-body">
+                <div class="event-name">🌅 Sunset Lounge – Jumeirah Port Soller</div>
+                <div class="event-desc">كوكتيلات وقت الغروب بإطلالة بانورامية لا تُنسى</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">السبت 8 أغسطس · يوم حر 😌</span>
+          <span class="day-badge mallorca">يوم 5</span>
+        </button>
+        <div class="day-content">
+          <div class="freeday-card">
+            <div class="freeday-title">☕ يوم حر – مفيش مواعيد 😌</div>
+            <div class="freeday-text">🛏️ <b>نوم على راحتكم</b> – ما في منبه، ما في مواعيد<br>☕ <b>قهوة وفطور متأخر</b> – قهوة بهدوء في Santa Catalina<br>🛥️ <b>Jet Ski – Port Alcudia</b> – جولة جت سكي بالشمال · ~60 دقيقة · 169€<br>🛍️ <b>تسوق أو تجوال حر</b> – آخر فرصة تستكشفون بالما<br>🧳 <b>جهّزوا الشنط بالليل</b> – الطيران لإيبيزا الأحد الساعة 2 ظهر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IBIZA -->
+    <div class="dest-section">
+      <div class="dest-header ibiza">
+        <span class="dest-icon">🎵</span>
+        <div><div class="dest-name">إيبيزا</div><div class="dest-dates">الأحد 9 – الخميس 13 أغسطس (4 ليالٍ)</div></div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الأحد 9 أغسطس · ANTS @ Ushuaïa + Hï Ibiza</span>
+          <span class="day-badge ibiza">يوم 6</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">الصباح</div>
+              <div class="event-body">
+                <div class="event-name">✈️ طيران مايوركا ← إيبيزا <span class="special-tag tag-fly">رحلة داخلية</span></div>
+                <div class="event-desc">رحلة سريعة ~50 دقيقة – 2:00 ظ PMI إلى 2:50 ظ IBZ</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">5:00 م</div>
+              <div class="event-body">
+                <div class="event-name">🐜 حفلة ANTS @ Ushuaïa <span class="special-tag tag-star">أسطوري</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – نادٍ مفتوح حول المسبح، تك هاوس وأفضل DJs العالم حتى 11م</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">منتصف الليل</div>
+              <div class="event-body">
+                <div class="event-name">🌙 سهرة Hï Ibiza المطوّرة <span class="special-tag tag-vip">حجز مسبق</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – مقابل Ushuaïa مباشرة، سهر حتى 6 صباحاً</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الاثنين 10 أغسطس · Blue Marlin VIP + عشاء STK</span>
+          <span class="day-badge ibiza">يوم 7</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">1:00 ظ</div>
+              <div class="event-body">
+                <div class="event-name">🏄 جلسات وطاولات Blue Marlin <span class="special-tag tag-vip">VIP</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – طاولات على الشاطئ، رقص واستعراض وكحول</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">العشاء</div>
+              <div class="event-body">
+                <div class="event-name">🥩 مطعم الرقص STK Ibiza الفاخر</div>
+                <div class="event-desc">يتطلب حجز مسبق – عشاء راقٍ يتحول للرقص</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الثلاثاء 11 أغسطس · David Guetta @ Ushuaïa 🎵</span>
+          <span class="day-badge ibiza">يوم 8</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">الصباح</div>
+              <div class="event-body">
+                <div class="event-name">😴 نوم قصير بعد سهرة ANTS</div>
+                <div class="event-desc">استعادة الطاقة قبل حفلة David</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">1:00 ظ</div>
+              <div class="event-body">
+                <div class="event-name">💦 O Beach Pool Party (اختياري)</div>
+                <div class="event-desc">يتطلب حجز مسبق – عروض مسبح وهليكوبتر</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">العشاء</div>
+              <div class="event-body">
+                <div class="event-name">🍽️ عشاء خفيف – Roto أو مطعم قريب</div>
+                <div class="event-desc">يتطلب حجز مسبق – استعداد للحفلة الليلية</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">11:00 م</div>
+              <div class="event-body">
+                <div class="event-name">🎵 David Guetta + Chainsmokers @ Ushuaïa <span class="special-tag tag-star">لا تُفوّت</span></div>
+                <div class="event-desc">يتطلب حجز مسبق · حفلة ضخمة مع أفضل DJ بالعالم · 125€ · سهر طول الليل حتى الصباح</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الأربعاء 12 أغسطس · Sunset Boat Party ⛵</span>
+          <span class="day-badge ibiza">يوم 9</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-green"></div>
+              <div class="event-time">الصباح</div>
+              <div class="event-body">
+                <div class="event-name">😌 صباح هادئ على المسبح/الشاطئ</div>
+                <div class="event-desc">استعادة الطاقة بعد 3 ليالٍ من السهر المتواصل</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">5:00 م</div>
+              <div class="event-body">
+                <div class="event-name">⛵ Sunset Boat Party <span class="special-tag tag-star">تجربة مختلفة</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – رحلة بحرية 3 ساعات من سان أنطونيو، DJ على متن القارب</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">المساء</div>
+              <div class="event-body">
+                <div class="event-name">🍽️ عشاء هادئ في سان أنطونيو</div>
+                <div class="event-desc">ليلة أخف بعد البحر – فرصة للراحة قبل آخر ليلة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الخميس 13 أغسطس · Cala Comte + طيران (برشلونة أم ملقا؟)</span>
+          <span class="day-badge ibiza">يوم 10</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">10:30 ص</div>
+              <div class="event-body">
+                <div class="event-name">🥐 Croissant Show – Dalt Vila</div>
+                <div class="event-desc">أسطوري عند مدخل قلعة إيبيزا – كرواسون فرنسي طازج + قهوة</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">12:30 ظ</div>
+              <div class="event-body">
+                <div class="event-name">🌊 بحر واسترخاء في شاطئ Cala Comte الفيروزي</div>
+                <div class="event-desc">مياه كريستالية فيروزية وأجمل غروب شمس في إيبيزا</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-gray"></div>
+              <div class="event-time">العصر</div>
+              <div class="event-body">
+                <div class="event-name">✈️ طيران إيبيزا 6:00 م – خيارات:</div>
+                <div class="event-desc">
+                  <strong>خيار 1:</strong> IBZ → BCN (برشلونة) – 7:00 م<br>
+                  <strong>خيار 2:</strong> IBZ → AGP (ملقا) – وقت مختلف<br>
+                  <em>تحديد الخيار لاحقاً ✓</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARCELONA -->
+    <div class="dest-section">
+      <div class="dest-header barcelona">
+        <span class="dest-icon">🏙️</span>
+        <div><div class="dest-name">برشلونة</div><div class="dest-dates">الخميس 13 – السبت 15 أغسطس (2 ليلة)</div></div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">الجمعة 14 أغسطس · W Barcelona Pool + Sutton (ليلة الوداع)</span>
+          <span class="day-badge barcelona">يوم 11</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">النهار</div>
+              <div class="event-body">
+                <div class="event-name">🌊 The Wet Deck – W Barcelona <span class="special-tag tag-star">أسطوري</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – Pool Party مطل على البحر والسياح</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-gray"></div>
+              <div class="event-time">العشاء</div>
+              <div class="event-body">
+                <div class="event-name">🍽️ Shôko Barcelona أو Opium Barcelona <span class="special-tag tag-vip">وداعية</span></div>
+                <div class="event-desc">يتطلب حجز مسبق – عشاء + سهر ممتد على الرمل</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-purple"></div>
+              <div class="event-time">منتصف الليل</div>
+              <div class="event-body">
+                <div class="event-name">🎵 Sutton Club Barcelona</div>
+                <div class="event-desc">يتطلب حجز مسبق – أرقى نوادي برشلونة لليلة الوداع الأخيرة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row" data-toggleable>
+        <button class="day-toggle" onclick="toggle(this)">
+          <span class="day-arrow">›</span>
+          <span class="day-title">السبت 15 أغسطس · الوداع الأخير + العودة</span>
+          <span class="day-badge barcelona">يوم 12</span>
+        </button>
+        <div class="day-content">
+          <div class="event-list">
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-gray"></div>
+              <div class="event-time">الصباح</div>
+              <div class="event-body">
+                <div class="event-name">☕ Jon Cake Barcelona</div>
+                <div class="event-desc">تجربة تشيز كيك شهيرة – رفع الطاقة قبل المطار</div>
+              </div>
+            </div>
+            <div class="event" data-toggleable>
+              <div class="event-dot dot-amber"></div>
+              <div class="event-time">بعده</div>
+              <div class="event-body">
+                <div class="event-name">✈️ رحلة عودة الشباب – برشلونة ← الرياض</div>
+                <div class="event-desc">خاتمة رحلة لا تُنسى</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COSTS SECTION -->
+    <div class="cost-section-title">💰 التكاليف التقريبية</div>
+    <div class="cost-section-sub">محسوبة لقروب من 5 أشخاص · الأسعار باليورو (€)</div>
+
+    <div class="cost-card">
+      <div class="cost-card-header mallorca">
+        <span class="cost-card-icon">🏝️</span>
+        <span class="cost-card-title">مايوركا</span>
+        <span class="cost-card-range">~460–860€ / شخص</span>
+      </div>
+      <table class="cost-table">
+        <tr>
+          <td><div class="cost-item-name">Nikki Beach VIP</div></td>
+          <td class="cost-amount">120–200€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">جولة القارب الساحلي (Boat Tour)</div><div class="cost-item-note">خلجان خفية + غوص سطحي · 380€ للمجموعة</div></td>
+          <td class="cost-amount">76–100€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Jet Ski – Port Alcudia</div><div class="cost-item-note">جولة 60 دقيقة · 169€ لشخصين</div></td>
+          <td class="cost-amount">85–169€<span class="cost-amount-pp">/شخص (اختياري)</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">بادل – Pins Padel Club</div><div class="cost-item-note">ساعة ونص + إيجار مضرب ~6€</div></td>
+          <td class="cost-amount">20–40€<span class="cost-amount-pp">/شخص (اختياري)</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">عشاء Vandal / El Olivo</div></td>
+          <td class="cost-amount">90–150€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">مشروبات وتنقلات</div></td>
+          <td class="cost-amount">60–110€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr class="cost-subtotal-row">
+          <td>المجموع الفرعي</td>
+          <td class="cost-amount">~460–860€</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cost-card">
+      <div class="cost-card-header ibiza">
+        <span class="cost-card-icon">🎶</span>
+        <span class="cost-card-title">إيبيزا</span>
+        <span class="cost-card-range">~1,000–1,750€ / شخص</span>
+      </div>
+      <table class="cost-table">
+        <tr>
+          <td><div class="cost-item-name">ANTS @ Ushuaïa</div></td>
+          <td class="cost-amount">40–100€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Hï Ibiza سهرة</div></td>
+          <td class="cost-amount">130–180€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Blue Marlin VIP Daybed</div><div class="cost-item-note">Minimum Spend 500-1500€</div></td>
+          <td class="cost-amount">100–300€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">STK Ibiza عشاء</div></td>
+          <td class="cost-amount">120–180€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">David Guetta + Chainsmokers @ Ushuaïa <span class="special-tag tag-vip">أساسي</span></div><div class="cost-item-note">يوم الثلاثاء 11 · سهر طول الليل</div></td>
+          <td class="cost-amount">125€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">O Beach Pool Party (اختياري)</div></td>
+          <td class="cost-amount">40–60€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Roto عشاء</div></td>
+          <td class="cost-amount">60–90€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">خيارات إضافية (اختياري):</div><div class="cost-item-note">Swedish House Mafia يوم 10 أو Tiësto</div></td>
+          <td class="cost-amount">50–95€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Sunset Boat Party</div><div class="cost-item-note">رحلة بحرية 3 ساعات من سان أنطونيو</div></td>
+          <td class="cost-amount">50–130€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">متفرقات ومشروبات</div></td>
+          <td class="cost-amount">50–100€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr class="cost-subtotal-row">
+          <td>المجموع الفرعي</td>
+          <td class="cost-amount">~1,000–1,750€</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cost-card">
+      <div class="cost-card-header barcelona">
+        <span class="cost-card-icon">🏙️</span>
+        <span class="cost-card-title">برشلونة</span>
+        <span class="cost-card-range">~265–410€ / شخص</span>
+      </div>
+      <table class="cost-table">
+        <tr>
+          <td><div class="cost-item-name">W Barcelona + Opium</div></td>
+          <td class="cost-amount">180–250€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">Sutton Club</div></td>
+          <td class="cost-amount">30–45€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">متفرقات</div></td>
+          <td class="cost-amount">55–115€<span class="cost-amount-pp">/شخص</span></td>
+        </tr>
+        <tr class="cost-subtotal-row">
+          <td>المجموع الفرعي</td>
+          <td class="cost-amount">~265–410€</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cost-grand-total">
+      <div class="cost-grand-title">💎 إجمالي الأنشطة والمطاعم والرحلات</div>
+      <div class="cost-grand-row">
+        <div><div class="cost-grand-amount">~2,070–3,710€</div></div>
+        <div class="cost-grand-pp">≈ <b>9,100–17,200</b> ر.س</div>
+      </div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-card-header" style="background: linear-gradient(135deg, #BA7517, #8B5a0a);">
+        <span class="cost-card-icon">🏨</span>
+        <span class="cost-card-title">سكن + سيارة (اختياري)</span>
+        <span class="cost-card-range">~20,100 ريال</span>
+      </div>
+      <table class="cost-table">
+        <tr>
+          <td><div class="cost-item-name">🏠 سكن مايوركا (5 ليالٍ)</div><div class="cost-item-note">Aubamar Palma Resort أو بديل</div></td>
+          <td class="cost-amount">15,910 ر.س</td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">🚗 سيارة مايوركا (5 أيام)</div><div class="cost-item-note">تأجير سيارة للمجموعة</div></td>
+          <td class="cost-amount">4,190 ر.س</td>
+        </tr>
+        <tr class="cost-subtotal-row">
+          <td>المجموع</td>
+          <td class="cost-amount">~20,100 ر.س</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cost-card">
+      <div class="cost-card-header" style="background: linear-gradient(135deg, #BA7517, #8B5a0a);">
+        <span class="cost-card-icon">❓</span>
+        <span class="cost-card-title">خيارات قيد النقاش</span>
+      </div>
+      <table class="cost-table">
+        <tr>
+          <td><div class="cost-item-name">🛫 طيران 13 أغسطس 6:00 م</div><div class="cost-item-note"><strong>برشلونة (BCN)</strong> أم <strong>ملقا (AGP)</strong>؟</div></td>
+          <td class="cost-amount">قيد الدراسة</td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">🏨 سكن إيبيزا (4 ليالٍ)</div><div class="cost-item-note">Playa d'en Bossa أو بديل</div></td>
+          <td class="cost-amount">قريباً</td>
+        </tr>
+        <tr>
+          <td><div class="cost-item-name">🏨 سكن برشلونة/ملقا (2 ليلة)</div><div class="cost-item-note">حسب الاختيار</div></td>
+          <td class="cost-amount">قريباً</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cost-disclaimer">* الأنشطة والمطاعم فقط: ~2,170–3,840€ · السكن والسيارة مايوركا: ~20,100 ر.س · طيران داخلي/دولي قيد التحديد. الأسعار تقريبية لموسم أغسطس 2026.</div>
+  </div>
+
+  <!-- FLIGHTS TAB -->
+  <div class="tab-panel" id="tab-flights">
+    <div class="flight-card" data-toggleable>
+      <div class="flight-card-header">
+        <span style="font-size:18px;">✈️</span>
+        <span class="flight-route">مايوركا (PMI) ← إيبيزا (IBZ)</span>
+        <span class="flight-date">الأحد 9 أغسطس</span>
+      </div>
+      <div class="flight-body">
+        <div class="flight-timeline">
+          <div class="flight-point"><div class="time">2:00 م</div><div class="place">PMI</div></div>
+          <div class="flight-line"></div>
+          <div class="flight-point"><div class="time">2:50 م</div><div class="place">IBZ</div></div>
+        </div>
+        <div class="flight-meta">~50 دقيقة · رحلة مباشرة</div>
+        <div class="flight-steps">
+          <div class="flight-step"><span class="flight-step-time">11:00 ص</span><span class="flight-step-label">تشيك أوت من Aubamar</span></div>
+          <div class="flight-step"><span class="flight-step-time">12:00 ع</span><span class="flight-step-label">التوجه للمطار</span></div>
+          <div class="flight-step"><span class="flight-step-time">2:00 ظ</span><span class="flight-step-label">إقلاع PMI</span></div>
+          <div class="flight-step"><span class="flight-step-time">3:30 ظ</span><span class="flight-step-label">تشيك إن فندق إيبيزا</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flight-card" data-toggleable>
+      <div class="flight-card-header">
+        <span style="font-size:18px;">✈️</span>
+        <span class="flight-route">إيبيزا (IBZ) ← برشلونة (BCN)</span>
+        <span class="flight-date">الخميس 13 أغسطس</span>
+      </div>
+      <div class="flight-body">
+        <div class="flight-timeline">
+          <div class="flight-point"><div class="time">6:00 م</div><div class="place">IBZ</div></div>
+          <div class="flight-line"></div>
+          <div class="flight-point"><div class="time">7:00 م</div><div class="place">BCN</div></div>
+        </div>
+        <div class="flight-meta">~1 ساعة · رحلة مباشرة</div>
+        <div class="flight-steps">
+          <div class="flight-step"><span class="flight-step-time">12:00 ع</span><span class="flight-step-label">تشيك أوت من إيبيزا</span></div>
+          <div class="flight-step"><span class="flight-step-time">4:00 م</span><span class="flight-step-label">الوصول للمطار</span></div>
+          <div class="flight-step"><span class="flight-step-time">6:00 م</span><span class="flight-step-label">إقلاع IBZ</span></div>
+          <div class="flight-step"><span class="flight-step-time">8:00 م</span><span class="flight-step-label">تشيك إن برشلونة</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- رحلتك الشخصية -->
+    <div class="flight-card" data-toggleable style="border: 2px solid #8B1538;">
+      <div class="flight-card-header" style="background: linear-gradient(135deg, #8B1538, #5C0E26);">
+        <span style="font-size:18px;">🎫</span>
+        <span class="flight-route">برشلونة (BCN) → الدوحة (DOH) → الرياض (RUH)</span>
+        <span class="flight-date">الخميس 13 – الجمعة 14 أغسطس</span>
+      </div>
+      <div class="flight-body">
+        <div style="text-align:center; margin-bottom:10px; padding:8px; background:#fdf0f5; border-radius:8px; font-size:11px; color:#8B1538; font-weight:600;">👤 رحلتك الشخصية (منفصلة عن القروب)</div>
+        <div class="flight-timeline">
+          <div class="flight-point"><div class="time">10:50 م</div><div class="place">BCN</div></div>
+          <div class="flight-line"></div>
+          <div class="flight-point"><div class="time">6:00 ص</div><div class="place">DOH</div></div>
+        </div>
+        <div class="flight-meta">Qatar Airways QR142 · 6 ساعات 10 دقائق</div>
+        <div style="text-align:center; margin: 10px 0; font-size:11px; color:#8B1538; font-weight:600;">⏱️ ترانزيت الدوحة – 2:15 ساعة</div>
+        <div class="flight-timeline">
+          <div class="flight-point"><div class="time">8:15 ص</div><div class="place">DOH</div></div>
+          <div class="flight-line"></div>
+          <div class="flight-point"><div class="time">9:45 ص الجمعة</div><div class="place">RUH</div></div>
+        </div>
+        <div class="flight-meta">Qatar Airways QR1170 · 1.5 ساعة</div>
+        <div class="flight-steps">
+          <div class="flight-step"><span class="flight-step-time">8:00 م</span><span class="flight-step-label">مغادرة برنامج القروب (آخر لحظة)</span></div>
+          <div class="flight-step"><span class="flight-step-time">8:30 م</span><span class="flight-step-label">التوجه لمطار El Prat</span></div>
+          <div class="flight-step"><span class="flight-step-time">10:50 م</span><span class="flight-step-label">إقلاع BCN (QR142)</span></div>
+          <div class="flight-step"><span class="flight-step-time">6:00 ص +1</span><span class="flight-step-label">وصول الدوحة (ترانزيت)</span></div>
+          <div class="flight-step"><span class="flight-step-time">8:15 ص</span><span class="flight-step-label">إقلاع DOH (QR1170)</span></div>
+          <div class="flight-step"><span class="flight-step-time">9:45 ص الجمعة</span><span class="flight-step-label">وصول الرياض RUH</span></div>
+        </div>
+        <div style="margin-top:10px; text-align:center; font-size:13px; font-weight:700; color:#8B1538;">💰 ~1,800 ريال</div>
+      </div>
+    </div>
+
+    <!-- رحلة القروب -->
+    <div class="flight-card" data-toggleable>
+      <div class="flight-card-header">
+        <span style="font-size:18px;">🛫</span>
+        <span class="flight-route">برشلونة (BCN) ← الرياض (RUH) — القروب</span>
+        <span class="flight-date">السبت 15 أغسطس</span>
+      </div>
+      <div class="flight-body">
+        <div class="flight-timeline">
+          <div class="flight-point"><div class="time">10:00 ص</div><div class="place">BCN</div></div>
+          <div class="flight-line"></div>
+          <div class="flight-point"><div class="time">~7:00 م</div><div class="place">RUH</div></div>
+        </div>
+        <div class="flight-meta">رحلة دولية</div>
+        <div class="flight-steps">
+          <div class="flight-step"><span class="flight-step-time">6:30 ص</span><span class="flight-step-label">تشيك أوت برشلونة</span></div>
+          <div class="flight-step"><span class="flight-step-time">7:00 ص</span><span class="flight-step-label">المطار</span></div>
+          <div class="flight-step"><span class="flight-step-time">10:00 ص</span><span class="flight-step-label">إقلاع BCN</span></div>
+          <div class="flight-step"><span class="flight-step-time">~7:00 م</span><span class="flight-step-label">وصول الرياض</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUDGET CALCULATOR -->
+  <button id="budget-toggle-btn" title="فتح حاسبة الميزانية">💰</button>
+  <div id="budget-panel">
+    <div class="budget-header">💰 حاسبة الميزانية</div>
+    
+    <!-- مايوركا -->
+    <div class="budget-section">
+      <div class="budget-section-title">🏝️ مايوركا</div>
+      <div class="budget-item">
+        <span class="budget-label">Nikki Beach VIP:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="150" data-item="nikki">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">المطاعم والعشاء:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="120" data-item="dinning">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">جولة القارب الساحلي:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="85" data-item="boattour">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">Jet Ski (اختياري):</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="85" data-item="jetski">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">بادل (اختياري):</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="30" data-item="padel">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">المشروبات والبارات:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input mallorca-budget" value="60" data-item="drinks">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- إيبيزا -->
+    <div class="budget-section">
+      <div class="budget-section-title">🎵 إيبيزا</div>
+      <div class="budget-item">
+        <span class="budget-label">ANTS @ Ushuaïa:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="80" data-item="ants">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">Blue Marlin VIP:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="200" data-item="bluemarlin">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">STK Ibiza عشاء:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="150" data-item="stk">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">O Beach + Roto:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="100" data-item="obeach">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">David Guetta (أساسي):</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="125" data-item="davidguetta" style="border: 2px solid #534AB7; font-weight: bold;">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">خيارات إضافية (اختياري):</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="60" data-item="moreoptions">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">Sunset Boat Party:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="100" data-item="sunsetboat">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">متفرقات ومشروبات:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input ibiza-budget" value="75" data-item="misc">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- برشلونة -->
+    <div class="budget-section">
+      <div class="budget-section-title">🏙️ برشلونة</div>
+      <div class="budget-item">
+        <span class="budget-label">W Barcelona + Opium:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input barcelona-budget" value="200" data-item="wbarcelona">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">Sutton Club:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input barcelona-budget" value="40" data-item="sutton">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+      <div class="budget-item">
+        <span class="budget-label">متفرقات:</span>
+        <div class="budget-input-wrapper">
+          <input type="number" class="budget-input barcelona-budget" value="70" data-item="misc">
+          <span class="budget-currency">€</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- إضافة بند مصروف جديد -->
+    <div class="budget-add-item">
+      <div class="budget-add-title">➕ إضافة بند مصروف جديد</div>
+      <div class="budget-add-inputs">
+        <input type="text" id="new-item-name" placeholder="اسم البند" value="">
+        <input type="number" id="new-item-amount" placeholder="المبلغ €" value="" step="10">
+      </div>
+      <button class="budget-add-btn" onclick="addCustomItem()">إضافة</button>
+      <div class="budget-items-list" id="custom-items-list"></div>
+    </div>
+
+    <div class="budget-divider"></div>
+
+    <!-- الإجمالي -->
+    <div class="budget-total-display">
+      <p>الإجمالي</p>
+      <div id="budget-total-eur">€1,270</div>
+      <div id="budget-total-sar">5,448 ر.س</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(btn) {
+  const content = btn.nextElementSibling;
+  const arrow = btn.querySelector('.day-arrow');
+  const isOpen = content.classList.contains('open');
+  content.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function initBudgetCalculator() {
+  const budgetBtn = document.getElementById('budget-toggle-btn');
+  const budgetPanel = document.getElementById('budget-panel');
+  
+  if (!budgetBtn || !budgetPanel) return;
+  
+  budgetBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    budgetPanel.classList.toggle('open');
+  });
+  
+  document.addEventListener('click', (e) => {
+    if (!budgetPanel.contains(e.target) && !budgetBtn.contains(e.target)) {
+      budgetPanel.classList.remove('open');
+    }
+  });
+  
+  document.querySelectorAll('.budget-input').forEach(input => {
+    input.addEventListener('input', updateBudgetTotal);
+    input.addEventListener('change', saveBudgetState);
+  });
+  
+  loadBudgetState();
+  updateBudgetTotal();
+}
+
+function updateBudgetTotal() {
+  let total = 0;
+  document.querySelectorAll('.budget-input').forEach(input => {
+    total += parseFloat(input.value) || 0;
+  });
+  
+  // إضافة البنود المخصصة
+  const customItems = JSON.parse(localStorage.getItem('spain-trip-custom-items')) || [];
+  customItems.forEach(item => {
+    total += item.amount;
+  });
+  
+  const totalEur = document.getElementById('budget-total-eur');
+  const totalSar = document.getElementById('budget-total-sar');
+  
+  if (totalEur && totalSar) {
+    totalEur.textContent = '€' + total.toFixed(2);
+    totalSar.textContent = (total * 4.29).toFixed(0) + ' ر.س';
+  }
+}
+
+function saveBudgetState() {
+  const state = {};
+  document.querySelectorAll('.budget-input').forEach(input => {
+    const key = input.dataset.item || input.className;
+    state[key] = parseFloat(input.value) || 0;
+  });
+  localStorage.setItem('spain-trip-budget', JSON.stringify(state));
+}
+
+function loadBudgetState() {
+  const state = JSON.parse(localStorage.getItem('spain-trip-budget')) || {};
+  document.querySelectorAll('.budget-input').forEach(input => {
+    const key = input.dataset.item || input.className;
+    if (state[key]) input.value = state[key];
+  });
+  loadCustomItems();
+}
+
+function addCustomItem() {
+  const nameInput = document.getElementById('new-item-name');
+  const amountInput = document.getElementById('new-item-amount');
+  const name = nameInput.value.trim();
+  const amount = parseFloat(amountInput.value) || 0;
+  
+  if (!name || amount <= 0) {
+    alert('أدخل اسم البند والمبلغ');
+    return;
+  }
+  
+  let customItems = JSON.parse(localStorage.getItem('spain-trip-custom-items')) || [];
+  customItems.push({ name, amount });
+  localStorage.setItem('spain-trip-custom-items', JSON.stringify(customItems));
+  
+  nameInput.value = '';
+  amountInput.value = '';
+  
+  loadCustomItems();
+  updateBudgetTotal();
+}
+
+function loadCustomItems() {
+  const customItems = JSON.parse(localStorage.getItem('spain-trip-custom-items')) || [];
+  const listEl = document.getElementById('custom-items-list');
+  listEl.innerHTML = '';
+  
+  customItems.forEach((item, idx) => {
+    const itemEl = document.createElement('div');
+    itemEl.className = 'budget-custom-item';
+    itemEl.innerHTML = `
+      <span><strong>${item.name}:</strong> €${item.amount}</span>
+      <button onclick="removeCustomItem(${idx})">حذف</button>
+    `;
+    listEl.appendChild(itemEl);
+  });
+}
+
+function removeCustomItem(idx) {
+  let customItems = JSON.parse(localStorage.getItem('spain-trip-custom-items')) || [];
+  customItems.splice(idx, 1);
+  localStorage.setItem('spain-trip-custom-items', JSON.stringify(customItems));
+  loadCustomItems();
+  updateBudgetTotal();
+}
+
+function initCountdown() {
+  function updateCountdown() {
+    const targetDate = new Date('2026-08-04T00:00:00').getTime();
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = '🎉 الرحلة بدأت! نستمتع!';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById('countdown').innerHTML = `⏳ <strong>${days}</strong> يوم · <strong>${hours}</strong> ساعة · <strong>${mins}</strong> دقيقة`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+}
+
+function initChecklist() {
+  document.querySelectorAll('[data-toggleable]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A' || e.target.classList.contains('day-toggle') || e.target.classList.contains('budget-input')) return;
+      el.classList.toggle('completed');
+      const state = {};
+      document.querySelectorAll('[data-toggleable]').forEach((x, idx) => {
+        state[idx] = x.classList.contains('completed');
+      });
+      localStorage.setItem('spain-trip-checklist', JSON.stringify(state));
+    });
+  });
+  const state = JSON.parse(localStorage.getItem('spain-trip-checklist')) || {};
+  document.querySelectorAll('[data-toggleable]').forEach((el, idx) => {
+    if (state[idx]) el.classList.add('completed');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initCountdown();
+  initBudgetCalculator();
+  initChecklist();
+});
+</script>
+
+</body>
+</html>
